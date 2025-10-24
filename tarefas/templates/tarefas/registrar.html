@@ -1,0 +1,37 @@
+{% extends 'tarefas/base.html' %}
+
+{% block content %}
+    <h2 class="card-title text-center mb-4">Criar Conta</h2>
+    
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Houve um erro no seu cadastro:</strong>
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>
+                            {% if field == 'non_field_errors' %}
+                                {{ error }}
+                            {% else %}
+                                {{ field|title }}: {{ error }}
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+        </div>
+    </form>
+    
+    <div class="text-center mt-3">
+        <a href="{% url 'login' %}">Já tem uma conta? Faça o login</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'tarefas/base.html' %}
+
+{% block content %}
+    <div class="alert alert-success text-center">
+        <h4 class="alert-heading">Cadastro efetuado com sucesso!</h4>
+        <p>Sua conta foi criada. Agora você já pode fazer o login.</p>
+    </div>
+    <div class="d-grid">
+        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Fazer Login</a>
+    </div>
+{% endblock %}

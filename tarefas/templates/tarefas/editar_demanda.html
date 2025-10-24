@@ -1,0 +1,18 @@
+{% extends 'tarefas/base.html' %}
+
+{% block content %}
+    <h2 class="card-title text-center mb-4">Editar Demanda</h2>
+    
+    <p class="text-center text-muted">Você só pode editar esta demanda enquanto o status for "Pendente".</em </p>
+    <hr>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <hr>
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'minhas_demandas' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'tarefas/base.html' %}
+
+{% block content %}
+    <h2 class="card-title text-center mb-4">Responder Demanda</h2>
+
+    <div class="alert alert-secondary">
+        <h5 class="alert-heading">Demanda: {{ demanda.titulo }}</h5>
+        <p><strong>Solicitante:</strong> {{ demanda.solicitante.username }}</p>
+        <hr>
+        <p class="mb-0"><strong>Descrição Original:</strong><br>{{ demanda.descricao|linebreaksbr }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <hr>
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'lista_restrita' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Salvar Resposta</button>
+        </div>
+    </form>
+{% endblock %}
